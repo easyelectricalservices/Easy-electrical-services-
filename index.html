@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Easy Electrical Services</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #222;
+}
+
+header {
+    background: #073b75;
+    color: white;
+    padding: 22px 15px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+header p {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+nav {
+    background: #052b55;
+    padding: 13px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    font-size: 14px;
+}
+
+.hero {
+    background: linear-gradient(135deg,#0756a0,#00a6d6);
+    color: white;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    background: #ffb000;
+    color: #111;
+    padding: 13px 24px;
+    margin-top: 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+section {
+    padding: 35px 15px;
+}
+
+.title {
+    text-align: center;
+    color: #073b75;
+    margin-bottom: 25px;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 13px;
+}
+
+.card {
+    background: white;
+    padding: 22px 10px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.icon {
+    font-size: 35px;
+}
+
+.booking {
+    background: white;
+    max-width: 500px;
+    margin: auto;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+textarea {
+    height: 90px;
+}
+
+.booking button {
+    width: 100%;
+    background: #087c43;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+footer {
+    background: #052b55;
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+    line-height: 1.8;
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 18px;
+    right: 15px;
+    background: #25d366;
+    color: white;
+    padding: 14px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media(max-width:400px) {
+    .services {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚡ EASY ELECTRICAL SERVICES</h1>
+    <p>Your Trusted Partner for Every Electrical Need</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#booking">Book Now</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+    <h2>Professional Electrical Services</h2>
+    <p>
+        घर की वायरिंग से लेकर इलेक्ट्रिकल रिपेयर तक।
+        अब घर बैठे इलेक्ट्रिशियन बुक करें।
+    </p>
+    <a href="#booking" class="btn">BOOK YOUR SERVICE</a>
+</div>
+
+<section id="services">
+
+    <h2 class="title">⚡ Our Services</h2>
+
+    <div class="services">
+
+        <div class="card">
+            <div class="icon">💡</div>
+            <h3>Light Installation</h3>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔌</div>
+            <h3>Wiring & Repair</h3>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌀</div>
+            <h3>Fan Installation</h3>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚡</div>
+            <h3>MCB & DB Repair</h3>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔋</div>
+            <h3>Inverter Installation</h3>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔧</div>
+            <h3>Electrical Maintenance</h3>
+        </div>
+
+    </div>
+</section>
+
+<section id="booking">
+
+    <h2 class="title">📋 Book Your Service</h2>
+
+    <div class="booking">
+
+        <form id="bookingForm">
+
+            <input type="text" id="name"
+            placeholder="Customer Full Name" required>
+
+            <input type="tel" id="phone"
+            placeholder="Mobile Number" pattern="[6-9][0-9]{9}"
+            maxlength="10" required>
+
+            <input type="text" id="city"
+            placeholder="City / Area" required>
+
+            <input type="text" id="pin"
+            placeholder="PIN Code" pattern="[0-9]{6}"
+            maxlength="6" required>
+
+            <textarea id="address"
+            placeholder="Complete Address" required></textarea>
+
+            <select id="service" required>
+                <option value="">Select Your Service</option>
+                <option>Home Wiring</option>
+                <option>Fan Installation</option>
+                <option>Light Installation</option>
+                <option>MCB / DB Repair</option>
+                <option>Inverter Installation</option>
+                <option>Electrical Fault Repair</option>
+                <option>Other Electrical Work</option>
+            </select>
+
+            <textarea id="problem"
+            placeholder="Describe Your Electrical Problem"></textarea>
+
+            <input type="date" id="date" required>
+
+            <button type="submit">SUBMIT BOOKING</button>
+
+        </form>
+
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="title">Contact Us</h2>
+    <p style="text-align:center;line-height:2;">
+        EASY ELECTRICAL SERVICES<br>
+        Electrical Repair & Installation<br>
+        Call / WhatsApp for Booking
+    </p>
+</section>
+
+<footer>
+    <h3>⚡ EASY ELECTRICAL SERVICES</h3>
+    <p>Reliable | Affordable | Professional</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<a class="whatsapp" id="whatsappLink"
+href="https://wa.me/" target="_blank">
+    WhatsApp
+</a>
+
+<script>
+
+// अपना WhatsApp नंबर यहां डालें
+const OWNER_NUMBER = "91XXXXXXXXXX";
+
+document.getElementById("whatsappLink").href =
+"https://wa.me/" + OWNER_NUMBER;
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let city = document.getElementById("city").value;
+    let pin = document.getElementById("pin").value;
+    let address = document.getElementById("address").value;
+    let service = document.getElementById("service").value;
+    let problem = document.getElementById("problem").value;
+    let date = document.getElementById("date").value;
+
+    let message =
+    "NEW SERVICE BOOKING\n\n" +
+    "Name: " + name + "\n" +
+    "Mobile: " + phone + "\n" +
+    "City: " + city + "\n" +
+    "PIN: " + pin + "\n" +
+    "Address: " + address + "\n" +
+    "Service: " + service + "\n" +
+    "Problem: " + problem + "\n" +
+    "Date: " + date;
+
+    let url = "https://wa.me/" + OWNER_NUMBER +
+    "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+
+});
+
+</script>
+
+</body>
+</html>
