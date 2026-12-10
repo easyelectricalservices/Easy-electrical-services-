@@ -4,230 +4,235 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Easy Electrical Services | Book Electrician</title>
+<title>EASY ELECTRICAL SERVICES | Book Electrician Online</title>
+
+<meta name="description" content="Book trusted electrical services online. Fan installation, wiring, MCB repair, inverter installation and more.">
 
 <style>
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
 }
 
 body{
-background:#f5f7fb;
-color:#172033;
+  background:#f4f7fb;
+  color:#172033;
 }
 
 header{
-background:#092e59;
-color:white;
-padding:20px 6%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
+  background:#102a43;
+  color:white;
+  padding:17px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
 }
 
 .logo{
-font-size:23px;
-font-weight:bold;
-}
-
-.logo span{
-color:#ffb52e;
+  font-size:21px;
+  font-weight:bold;
+  color:#ffcc33;
 }
 
 nav a{
-color:white;
-text-decoration:none;
-margin:8px;
-font-size:14px;
+  color:white;
+  text-decoration:none;
+  margin:0 8px;
+  font-size:14px;
 }
 
 .hero{
-background:linear-gradient(120deg,#07346b,#087cb4);
-color:white;
-padding:75px 7%;
-text-align:center;
+  background:linear-gradient(120deg,#102a43,#176b87);
+  color:white;
+  padding:65px 20px;
+  text-align:center;
 }
 
 .hero h1{
-font-size:36px;
-margin-bottom:15px;
+  font-size:34px;
+  margin-bottom:15px;
 }
 
 .hero p{
-font-size:17px;
-line-height:1.7;
+  font-size:17px;
+  line-height:1.6;
+  margin-bottom:22px;
 }
 
 .btn{
-display:inline-block;
-background:#ffb52e;
-color:#111;
-padding:14px 25px;
-border-radius:6px;
-text-decoration:none;
-font-weight:bold;
-margin-top:20px;
-border:none;
-cursor:pointer;
+  display:inline-block;
+  padding:13px 22px;
+  border-radius:7px;
+  background:#ffbd24;
+  color:#102a43;
+  font-weight:bold;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  margin:5px;
+}
+
+.green{
+  background:#16a34a;
+  color:white;
 }
 
 section{
-padding:55px 6%;
+  padding:45px 5%;
 }
 
-.heading{
-text-align:center;
-margin-bottom:35px;
-}
-
-.heading h2{
-color:#093b70;
-font-size:29px;
-}
-
-.heading p{
-color:#666;
-margin-top:10px;
+.section-title{
+  text-align:center;
+  font-size:27px;
+  margin-bottom:25px;
+  color:#102a43;
 }
 
 .services{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:17px;
 }
 
 .card{
-background:white;
-padding:23px;
-border-radius:12px;
-box-shadow:0 3px 15px #00000010;
-transition:.3s;
-}
-
-.card:hover{
-transform:translateY(-5px);
-}
-
-.icon{
-font-size:35px;
-margin-bottom:12px;
+  background:white;
+  padding:22px;
+  border-radius:12px;
+  box-shadow:0 3px 12px #00000012;
+  text-align:center;
 }
 
 .card h3{
-margin-bottom:12px;
+  margin:12px 0;
+  color:#102a43;
+}
+
+.icon{
+  font-size:35px;
 }
 
 .price{
-color:#07804c;
-font-size:21px;
-font-weight:bold;
-margin:12px 0;
-}
-
-.card button{
-background:#093b70;
-color:white;
-border:0;
-padding:11px 17px;
-border-radius:5px;
-cursor:pointer;
+  color:#087d42;
+  font-size:20px;
+  font-weight:bold;
+  margin:12px 0;
 }
 
 .booking-box{
-background:white;
-max-width:650px;
-margin:auto;
-padding:28px;
-border-radius:12px;
-box-shadow:0 3px 15px #00000012;
+  max-width:650px;
+  margin:auto;
+  padding:25px;
+  background:white;
+  border-radius:12px;
+  box-shadow:0 3px 15px #00000015;
 }
 
 input,select,textarea{
-width:100%;
-padding:14px;
-margin:9px 0;
-border:1px solid #ddd;
-border-radius:6px;
-font-size:15px;
+  width:100%;
+  padding:13px;
+  margin:8px 0 15px;
+  border:1px solid #ccd5df;
+  border-radius:7px;
+  font-size:15px;
+}
+
+label{
+  font-weight:bold;
+  font-size:14px;
 }
 
 textarea{
-height:100px;
+  min-height:90px;
+  resize:vertical;
 }
 
-.submit{
-background:#07804c;
-color:white;
-width:100%;
-padding:15px;
-border:0;
-border-radius:6px;
-font-size:17px;
-font-weight:bold;
-cursor:pointer;
-margin-top:10px;
-}
-
-.features{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-gap:20px;
-text-align:center;
-}
-
-.feature{
-background:white;
-padding:25px;
-border-radius:10px;
-}
-
-.customer{
-background:#092e59;
-color:white;
-text-align:center;
-padding:45px 20px;
-}
-
-.customer a{
-background:#25d366;
-color:white;
-padding:14px 25px;
-display:inline-block;
-border-radius:6px;
-text-decoration:none;
-margin-top:20px;
-font-weight:bold;
-}
-
-footer{
-background:#061d38;
-color:white;
-text-align:center;
-padding:30px 15px;
-line-height:2;
-}
-
-.note{
-font-size:13px;
-color:#777;
-margin-top:15px;
-line-height:1.6;
+.submit-btn{
+  width:100%;
+  background:#087d42;
+  color:white;
+  border:0;
+  padding:15px;
+  border-radius:7px;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
 }
 
 #status{
-margin-top:15px;
-text-align:center;
-font-weight:bold;
+  text-align:center;
+  margin-top:15px;
+  font-weight:bold;
+  line-height:1.6;
+}
+
+.about{
+  text-align:center;
+  line-height:1.8;
+  max-width:800px;
+  margin:auto;
+}
+
+.contact{
+  background:#102a43;
+  color:white;
+  text-align:center;
+  line-height:2;
+}
+
+footer{
+  background:#071b2d;
+  color:white;
+  text-align:center;
+  padding:18px;
+  font-size:13px;
+}
+
+.whatsapp-float{
+  position:fixed;
+  bottom:20px;
+  right:18px;
+  background:#16a34a;
+  color:white;
+  padding:14px 18px;
+  border-radius:35px;
+  text-decoration:none;
+  font-weight:bold;
+  box-shadow:0 3px 12px #0004;
+  z-index:10;
+}
+
+.note{
+  font-size:12px;
+  color:#667085;
+  line-height:1.5;
+  margin-top:12px;
 }
 
 @media(max-width:600px){
-.hero h1{font-size:27px;}
-nav{margin-top:15px;}
-.logo{font-size:19px;}
+  header{
+    justify-content:center;
+    text-align:center;
+  }
+
+  nav{
+    line-height:2;
+  }
+
+  .hero h1{
+    font-size:27px;
+  }
+
+  .section-title{
+    font-size:23px;
+  }
 }
 </style>
 </head>
@@ -235,260 +240,268 @@ nav{margin-top:15px;}
 <body>
 
 <header>
-<div class="logo">⚡ EASY <span>ELECTRICAL</span></div>
+  <div class="logo">⚡ EASY ELECTRICAL SERVICES</div>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#services">Services</a>
-<a href="#booking">Booking</a>
-<a href="#contact">Contact</a>
-</nav>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#booking">Booking</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<!-- HOME -->
+<section class="hero" id="home">
+  <h1>Your Trusted Electrical Service Partner</h1>
 
-<div class="hero" id="home">
+  <p>
+    घर की Electrical Problems का आसान समाधान।<br>
+    Professional Electrical Services at Affordable Prices.
+  </p>
 
-<h1>Professional Electrical Services</h1>
+  <a href="#booking" class="btn">Book Electrician</a>
 
-<p>
-Reliable Electrical Repair & Installation Services.<br>
-Book Your Electrician Online From Your Home.
-</p>
-
-<a href="#services" class="btn">EXPLORE SERVICES</a>
-
-</div>
-
-<!-- SERVICES -->
+  <a href="https://wa.me/916206819452"
+     class="btn green" target="_blank">
+     WhatsApp Us
+  </a>
+</section>
 
 <section id="services">
+  <h2 class="section-title">Our Electrical Services</h2>
 
-<div class="heading">
-<h2>Our Electrical Services</h2>
-<p>Choose Your Required Electrical Service</p>
-</div>
-
-<div class="services" id="serviceList"></div>
-
+  <div class="services" id="serviceList"></div>
 </section>
-
-<!-- WHY CHOOSE US -->
-
-<section>
-
-<div class="heading">
-<h2>Why Choose Us?</h2>
-<p>We focus on reliable and professional service.</p>
-</div>
-
-<div class="features">
-
-<div class="feature">
-<h2>⚡</h2>
-<h3>Professional Work</h3>
-<p>Electrical service by experienced providers.</p>
-</div>
-
-<div class="feature">
-<h2>💰</h2>
-<h3>Transparent Pricing</h3>
-<p>Know the starting service charges in advance.</p>
-</div>
-
-<div class="feature">
-<h2>📞</h2>
-<h3>Customer Support</h3>
-<p>Connect with our customer care team.</p>
-</div>
-
-<div class="feature">
-<h2>🏠</h2>
-<h3>Home Service</h3>
-<p>Book electrical service at your location.</p>
-</div>
-
-</div>
-</section>
-
-<!-- BOOKING -->
 
 <section id="booking">
+  <h2 class="section-title">Book Your Electrical Service</h2>
 
-<div class="heading">
-<h2>Book Your Service</h2>
-<p>Fill in your details to place your order.</p>
-</div>
+  <div class="booking-box">
 
-<div class="booking-box">
+    <form id="bookingForm"
+          action="https://script.google.com/macros/s/AKfycbwH0c61nzt9rHFEz4kEEhIDPqGtL1liwj-GF2RNJ1I9-6iWhVfKhSoawliNq9b8-s3O/exec"
+          method="POST"
+          target="bookingFrame">
 
-<form id="bookingForm">
+      <label>Customer Name *</label>
+      <input type="text" name="name"
+             placeholder="Enter your full name"
+             required maxlength="80">
 
-<label>Full Name *</label>
-<input id="name" placeholder="Enter your full name" required>
+      <label>Mobile Number *</label>
+      <input type="tel" name="phone"
+             placeholder="10 digit mobile number"
+             pattern="[6-9][0-9]{9}"
+             maxlength="10"
+             required>
 
-<label>Mobile Number *</label>
-<input id="phone" type="tel"
-pattern="[6-9][0-9]{9}"
-maxlength="10"
-placeholder="10 digit mobile number" required>
+      <label>Select Service *</label>
+      <select name="service" id="serviceSelect" required>
+        <option value="">Choose Electrical Service</option>
+      </select>
 
-<label>Select Service *</label>
+      <label>Describe Your Problem</label>
+      <textarea name="problem"
+        placeholder="Explain your electrical problem"
+        maxlength="1000"></textarea>
 
-<select id="service" required>
-<option value="">Choose Service</option>
-</select>
+      <label>Full Address *</label>
+      <textarea name="address"
+        placeholder="House number, street, area, city"
+        required maxlength="500"></textarea>
 
-<label>Describe Your Problem</label>
-<textarea id="problem"
-placeholder="Explain your electrical problem"></textarea>
+      <label>PIN Code *</label>
+      <input type="text" name="pin"
+             placeholder="6 digit PIN code"
+             pattern="[0-9]{6}"
+             maxlength="6"
+             required>
 
-<label>Full Address *</label>
-<textarea id="address"
-placeholder="House number, street, area, city"
-required></textarea>
+      <label>Preferred Service Date *</label>
+      <input type="date" name="date" id="bookingDate" required>
 
-<label>PIN Code *</label>
-<input id="pin" maxlength="6"
-pattern="[0-9]{6}"
-placeholder="6 digit PIN code" required>
+      <button type="submit" class="submit-btn" id="submitBtn">
+        SUBMIT BOOKING
+      </button>
 
-<label>Preferred Date *</label>
-<input type="date" id="date" required>
+      <p id="status"></p>
 
-<button class="submit" type="submit">
-CONFIRM BOOKING
-</button>
+      <p class="note">
+        Booking submit करने के बाद कृपया Google Sheet और Gmail में
+        booking की पुष्टि जरूर करें।
+      </p>
 
-<p id="status"></p>
+    </form>
 
-<p class="note">
-Prices shown are starting charges.
-Final charges may vary depending on the
-work, materials and inspection.
-</p>
+    <iframe name="bookingFrame"
+            id="bookingFrame"
+            style="display:none"></iframe>
 
-</form>
-</div>
+  </div>
 </section>
 
-<!-- CUSTOMER CARE -->
+<section id="about">
+  <h2 class="section-title">About Us</h2>
 
-<div class="customer" id="contact">
+  <div class="about">
+    <h3>EASY ELECTRICAL SERVICES</h3>
 
-<h2>Need Help With Your Booking?</h2>
+    <p>
+      We provide electrical installation, maintenance,
+      repair and inspection services.
 
-<p>Connect with our Customer Care Team.</p>
+      हमारा उद्देश्य ग्राहकों को भरोसेमंद,
+      सुरक्षित और किफायती Electrical Services देना है।
+    </p>
+  </div>
+</section>
 
-<a id="careButton" href="#" target="_blank">
-CONTACT CUSTOMER CARE ON WHATSAPP
-</a>
+<section class="contact" id="contact">
+  <h2>Contact Us</h2>
 
-</div>
+  <p>⚡ EASY ELECTRICAL SERVICES</p>
+
+  <p>Customer Care: +91 6206819452</p>
+
+  <a href="tel:+916206819452" class="btn">
+    Call Now
+  </a>
+
+  <a href="https://wa.me/916206819452"
+     class="btn green" target="_blank">
+     WhatsApp
+  </a>
+</section>
 
 <footer>
-
-<h3>⚡ EASY ELECTRICAL SERVICES</h3>
-
-<p>Reliable | Affordable | Professional</p>
-
-<p>Electrical Repair & Installation</p>
-
-<p>© 2026 Easy Electrical Services</p>
-
+  © 2026 EASY ELECTRICAL SERVICES.
+  All Rights Reserved.
 </footer>
+
+<a class="whatsapp-float"
+   href="https://wa.me/916206819452"
+   target="_blank">
+   WhatsApp
+</a>
 
 <script>
 
-// CHANGE YOUR WHATSAPP NUMBER
-const OWNER_NUMBER = "916206819452";
-
-// SERVICES AND PRICES
 const services = [
-["Fan Installation","149"],
-["Switch Board Repair","99"],
-["LED Light Installation","99"],
-["MCB Installation","199"],
-["MCB Repair","149"],
-["New Wiring","15 per meter"],
-["Inverter Installation","299"],
-["Ceiling Fan Repair","199"],
-["Exhaust Fan Installation","199"],
-["Short Circuit Checking","199"],
-["Motor Installation","299"],
-["Full House Inspection","499"]
+  ["Fan Installation","149","🌀"],
+  ["Switch Board Repair","99","🔌"],
+  ["LED Light Installation","99","💡"],
+  ["MCB Installation","199","⚡"],
+  ["MCB Repair","149","🔧"],
+  ["New Wiring","15 per meter","🧰"],
+  ["Inverter Installation","299","🔋"],
+  ["Ceiling Fan Repair","199","🌀"],
+  ["Exhaust Fan Installation","199","🌬️"],
+  ["Short Circuit Checking","199","⚠️"],
+  ["Motor Installation","299","⚙️"],
+  ["Full House Inspection","499","🏠"]
 ];
 
 const serviceList = document.getElementById("serviceList");
-const serviceSelect = document.getElementById("service");
+const serviceSelect = document.getElementById("serviceSelect");
 
-services.forEach((item,index)=>{
+services.forEach(function(item){
 
-serviceList.innerHTML += `
-<div class="card">
-<div class="icon">⚡</div>
-<h3>${item[0]}</h3>
-<div class="price">₹${item[1]}</div>
-<button onclick="selectService(${index})">
-Book This Service
-</button>
-</div>
-`;
+  const card = document.createElement("div");
+  card.className = "card";
 
-serviceSelect.innerHTML += `
-<option value="${item[0]}">
-${item[0]} - ₹${item[1]}
-</option>
-`;
+  const title = document.createElement("h3");
+  title.textContent = item[0];
+
+  const icon = document.createElement("div");
+  icon.className = "icon";
+  icon.textContent = item[2];
+
+  const price = document.createElement("div");
+  price.className = "price";
+  price.textContent = "₹" + item[1];
+
+  const button = document.createElement("a");
+  button.href = "#booking";
+  button.className = "btn";
+  button.textContent = "Book Now";
+
+  button.addEventListener("click",function(){
+    serviceSelect.value = item[0];
+  });
+
+  card.appendChild(icon);
+  card.appendChild(title);
+  card.appendChild(price);
+  card.appendChild(button);
+
+  serviceList.appendChild(card);
+
+  const option = document.createElement("option");
+  option.value = item[0];
+  option.textContent = item[0] + " - ₹" + item[1];
+
+  serviceSelect.appendChild(option);
 
 });
 
-function selectService(index){
-serviceSelect.value=services[index][0];
-document.getElementById("booking")
-.scrollIntoView({behavior:"smooth"});
-}
+const dateInput = document.getElementById("bookingDate");
 
-// Customer Care WhatsApp
-document.getElementById("careButton").href =
-"https://wa.me/"+OWNER_NUMBER+
-"?text="+encodeURIComponent("Hello, I need help with Easy Electrical Services.");
+const today = new Date();
+const localDate = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
 
-// Booking submission
-document.getElementById("bookingForm")
-.addEventListener("submit",async function(e){
+dateInput.min = localDate;
 
-e.preventDefault();
+const form = document.getElementById("bookingForm");
+const statusText = document.getElementById("status");
+const submitBtn = document.getElementById("submitBtn");
+const bookingFrame = document.getElementById("bookingFrame");
 
-const order = {
-id:"EES"+Date.now(),
-name:document.getElementById("name").value,
-phone:document.getElementById("phone").value,
-service:serviceSelect.value,
-problem:document.getElementById("problem").value,
-address:document.getElementById("address").value,
-pin:document.getElementById("pin").value,
-date:document.getElementById("date").value,
-status:"Pending",
-createdAt:new Date().toISOString()
-};
+let waitingForResponse = false;
 
-// Temporary local order storage
-let orders=JSON.parse(
-localStorage.getItem("ees_orders") || "[]"
-);
+form.addEventListener("submit",function(event){
 
-orders.push(order);
+  if(!form.reportValidity()){
+    event.preventDefault();
+    return;
+  }
 
-localStorage.setItem(
-"ees_orders",JSON.stringify(orders)
-);
+  if(waitingForResponse){
+    event.preventDefault();
+    return;
+  }
 
-document.getElementById("status").innerText =
-"Your Order ID: "+order.id+
-" | Booking saved on this device.";
+  waitingForResponse = true;
 
-this.reset();
+  submitBtn.disabled = true;
+  submitBtn.textContent = "SUBMITTING...";
+
+  statusText.style.color = "#087d42";
+  statusText.textContent =
+    "आपकी Booking भेजी जा रही है। कृपया प्रतीक्षा करें...";
+
+  setTimeout(function(){
+
+    if(waitingForResponse){
+
+      statusText.style.color = "#087d42";
+
+      statusText.innerHTML =
+        "Booking request भेज दी गई है।<br>" +
+        "कृपया अपनी Gmail और Google Spreadsheet में " +
+        "Booking की पुष्टि करें।";
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "SUBMIT BOOKING";
+
+      waitingForResponse = false;
+      form.reset();
+      dateInput.min = localDate;
+
+    }
+
+  },4000);
 
 });
 
