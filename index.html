@@ -1,666 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Easy Electrical Services | Book Electrician Online</title>
-  <style>
-    /* ---------- GLOBAL ---------- */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
-    }
-    html {
-      scroll-behavior: smooth;
-    }
-    body {
-      background: #f7f9fc;
-      color: #1e2b3c;
-      line-height: 1.6;
-    }
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-    .btn {
-      display: inline-block;
-      background: #f9b81b;
-      color: #0b1c34;
-      font-weight: 700;
-      padding: 14px 28px;
-      border-radius: 40px;
-      border: none;
-      cursor: pointer;
-      font-size: 16px;
-      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
-      box-shadow: 0 8px 18px -6px rgba(249,184,27,0.5);
-      text-align: center;
-    }
-    .btn:hover {
-      background: #ffca2e;
-      box-shadow: 0 12px 22px -6px rgba(249,184,27,0.7);
-    }
-    .btn:active {
-      transform: scale(0.97);
-    }
-    .btn-outline {
-      background: transparent;
-      border: 2px solid #f9b81b;
-      box-shadow: none;
-    }
-    .btn-outline:hover {
-      background: #f9b81b;
-    }
-
-    /* ---------- HEADER / NAV ---------- */
-    header {
-      background: #ffffff;
-      box-shadow: 0 2px 20px rgba(0,0,0,0.05);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .nav-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 20px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .logo-icon {
-      background: #f9b81b;
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 700;
-      color: #0b1c34;
-    }
-    .logo-text h1 {
-      font-size: 20px;
-      font-weight: 700;
-      color: #0b1c34;
-      line-height: 1.2;
-    }
-    .logo-text p {
-      font-size: 12px;
-      color: #5e6f8c;
-      font-weight: 500;
-    }
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      align-items: center;
-    }
-    .nav-links a {
-      font-weight: 600;
-      font-size: 15px;
-      color: #1e2b3c;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover {
-      color: #f9b81b;
-    }
-    .mobile-menu-btn {
-      display: none;
-      background: none;
-      border: none;
-      font-size: 28px;
-      cursor: pointer;
-      color: #0b1c34;
-    }
-    @media (max-width: 768px) {
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 72px;
-        left: 0;
-        right: 0;
-        background: #ffffff;
-        flex-direction: column;
-        padding: 20px;
-        gap: 18px;
-        box-shadow: 0 20px 30px rgba(0,0,0,0.08);
-      }
-      .nav-links.show {
-        display: flex;
-      }
-      .mobile-menu-btn {
-        display: block;
-      }
-    }
-
-    /* ---------- HERO ---------- */
-    .hero {
-      background: linear-gradient(135deg, #0b1c34 0%, #1e3e6e 100%);
-      color: #ffffff;
-      padding: 60px 20px 70px;
-      text-align: center;
-      border-radius: 0 0 40px 40px;
-      margin-bottom: 40px;
-    }
-    .hero h2 {
-      font-size: 34px;
-      font-weight: 800;
-      margin-bottom: 16px;
-      letter-spacing: -0.5px;
-    }
-    .hero p {
-      font-size: 18px;
-      opacity: 0.9;
-      max-width: 600px;
-      margin: 0 auto 28px;
-    }
-    .hero .btn {
-      font-size: 18px;
-      padding: 16px 36px;
-    }
-
-    /* ---------- SERVICES & RATES ---------- */
-    .section-title {
-      font-size: 28px;
-      font-weight: 700;
-      color: #0b1c34;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-    .section-sub {
-      text-align: center;
-      color: #5e6f8c;
-      margin-bottom: 40px;
-      font-size: 16px;
-    }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 24px;
-      margin-bottom: 50px;
-    }
-    .service-card {
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 24px 20px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.04);
-      border: 1px solid #edf1f8;
-      transition: transform 0.2s, box-shadow 0.2s;
-      display: flex;
-      flex-direction: column;
-    }
-    .service-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 30px rgba(0,0,0,0.08);
-    }
-    .service-icon {
-      font-size: 32px;
-      margin-bottom: 12px;
-    }
-    .service-card h3 {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: #0b1c34;
-    }
-    .service-price {
-      font-size: 22px;
-      font-weight: 800;
-      color: #f9b81b;
-      margin-bottom: 6px;
-    }
-    .service-price span {
-      font-size: 13px;
-      font-weight: 500;
-      color: #7f8fa6;
-    }
-    .service-card p {
-      font-size: 14px;
-      color: #5e6f8c;
-      flex: 1;
-      margin-bottom: 16px;
-    }
-    .service-card .btn-small {
-      background: #f9b81b;
-      border: none;
-      border-radius: 30px;
-      padding: 10px 18px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      transition: background 0.2s;
-      text-align: center;
-    }
-    .service-card .btn-small:hover {
-      background: #ffca2e;
-    }
-
-    /* ---------- BOOKING SECTION ---------- */
-    .booking-section {
-      background: #ffffff;
-      border-radius: 36px;
-      padding: 40px 30px;
-      box-shadow: 0 20px 40px rgba(0,20,60,0.08);
-      margin-bottom: 60px;
-    }
-    .booking-section h2 {
-      text-align: center;
-      margin-bottom: 8px;
-      font-size: 28px;
-      color: #0b1c34;
-    }
-    .booking-section .sub {
-      text-align: center;
-      color: #5e6f8c;
-      margin-bottom: 30px;
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-    .form-grid .full-width {
-      grid-column: span 2;
-    }
-    .input-group {
-      margin-bottom: 0;
-    }
-    .input-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: #34495e;
-      margin-bottom: 6px;
-    }
-    .input-group input,
-    .input-group select,
-    .input-group textarea {
-      width: 100%;
-      padding: 14px 16px;
-      border: 1.5px solid #dbe2ef;
-      border-radius: 18px;
-      font-size: 15px;
-      background: #fafbff;
-      outline: none;
-      transition: border 0.2s, box-shadow 0.2s;
-    }
-    .input-group input:focus,
-    .input-group select:focus,
-    .input-group textarea:focus {
-      border-color: #f9b81b;
-      box-shadow: 0 0 0 4px rgba(249,184,27,0.15);
-      background: #ffffff;
-    }
-    .input-group textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
-    .booking-section .btn {
-      width: 100%;
-      margin-top: 24px;
-      font-size: 18px;
-      padding: 16px;
-    }
-    .status-msg {
-      margin-top: 18px;
-      padding: 14px 18px;
-      border-radius: 18px;
-      font-size: 15px;
-      text-align: center;
-      display: none;
-    }
-    .status-msg.success {
-      display: block;
-      background: #e3f5e9;
-      color: #1e7b4a;
-      border: 1px solid #a9dbb8;
-    }
-    .status-msg.error {
-      display: block;
-      background: #ffe8e8;
-      color: #b33a3a;
-      border: 1px solid #f5b5b5;
-    }
-
-    /* ---------- CONTACT / FOOTER ---------- */
-    .contact-info {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 30px;
-      background: #0b1c34;
-      color: #ffffff;
-      padding: 30px 20px;
-      border-radius: 30px;
-      margin-bottom: 20px;
-    }
-    .contact-info div {
-      text-align: center;
-    }
-    .contact-info a {
-      color: #f9b81b;
-      font-weight: 600;
-    }
-    footer {
-      text-align: center;
-      padding: 20px 0 40px;
-      color: #7f8fa6;
-      font-size: 14px;
-    }
-    footer a {
-      color: #1e3e6e;
-      font-weight: 500;
-    }
-
-    @media (max-width: 600px) {
-      .hero h2 {
-        font-size: 28px;
-      }
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-      .form-grid .full-width {
-        grid-column: span 1;
-      }
-      .booking-section {
-        padding: 28px 20px;
-      }
-      .contact-info {
-        flex-direction: column;
-        gap: 16px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#082b5b">
+<meta name="description" content="Easy Electrical Services — professional residential, commercial and industrial electrical engineering services in Patna.">
+<title>Easy Electrical Services | Safe • Smart • Reliable</title>
+<style>
+:root{--navy:#082b5b;--blue:#0b4385;--yellow:#ffc400;--orange:#f28a00;--ink:#14243b;--muted:#64748b;--bg:#f4f7fb;--white:#fff;--shadow:0 12px 32px rgba(8,43,91,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}a{text-decoration:none;color:inherit}button,input,select,textarea{font:inherit}.container{width:min(1160px,92%);margin:auto}
+.topbar{background:#061f45;color:#fff;font-size:13px}.topbar .container{display:flex;justify-content:space-between;gap:15px;padding:9px 0;flex-wrap:wrap}.top-details{display:flex;gap:22px;flex-wrap:wrap}.topbar a{color:#fff}
+header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px rgba(0,0,0,.06)}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--navy);font-size:23px;line-height:1.05}.brand-mark{width:48px;height:48px;border-radius:14px;background:var(--yellow);display:grid;place-items:center;font-size:29px;color:var(--navy)}.brand small{display:block;font-size:12px;letter-spacing:1.5px;color:var(--orange);margin-top:5px}.navlinks{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:700}.navlinks a:hover{color:var(--orange)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:30px;padding:13px 23px;font-weight:800;cursor:pointer;transition:.2s}.btn-yellow{background:var(--yellow);color:#08254c;box-shadow:0 8px 20px rgba(255,196,0,.25)}.btn-yellow:hover{background:#ffb900;transform:translateY(-2px)}.btn-blue{background:var(--navy);color:#fff}.menu-btn{display:none;border:0;background:none;font-size:28px;color:var(--navy)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#062653 0%,#0b4789 65%,#0b2d5b 100%);color:#fff;padding:74px 0 82px}.hero:after{content:"";position:absolute;width:470px;height:470px;border:65px solid rgba(255,196,0,.12);border-radius:50%;right:-150px;top:-190px}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:35px;position:relative;z-index:1}.eyebrow{color:var(--yellow);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:13px}.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.08;margin:15px 0 18px;letter-spacing:-1.5px}.hero h1 span{color:var(--yellow)}.hero p{font-size:18px;color:#e5efff;max-width:580px;margin:0 0 27px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap}.btn-outline{border:1px solid rgba(255,255,255,.55);color:#fff;background:transparent}.hero-points{display:flex;gap:22px;flex-wrap:wrap;margin-top:32px;font-size:13px;color:#e9f2ff}.hero-visual{min-height:350px;border-radius:28px;background:linear-gradient(140deg,rgba(255,255,255,.12),rgba(255,255,255,.02)),url('https://images.unsplash.com/photo-1473341304170-971701b2607?auto=format&fit=crop&w=1000&q=85') center/cover;box-shadow:0 24px 50px rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.2);position:relative}.visual-label{position:absolute;bottom:20px;left:20px;right:20px;background:rgba(5,31,67,.88);padding:17px 20px;border-radius:16px;font-weight:800}.visual-label small{display:block;font-weight:500;color:#d7e6fa}
+.trust-strip{background:#fff;margin-top:-28px;position:relative;z-index:2;border-radius:18px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);padding:22px}.trust-item{text-align:center;border-right:1px solid #e4eaf2;padding:4px 12px;font-weight:800;color:var(--navy)}.trust-item:last-child{border:0}.trust-item b{display:block;font-size:25px;color:var(--orange)}
+section{padding:76px 0}.section-head{text-align:center;margin-bottom:34px}.section-head .eyebrow{color:var(--orange)}.section-head h2{font-size:clamp(28px,4vw,40px);color:var(--navy);margin:7px 0}.section-head p{color:var(--muted);margin:0}.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.service-card{background:#fff;border:1px solid #edf1f6;border-radius:20px;overflow:hidden;box-shadow:0 8px 25px rgba(8,43,91,.06);transition:.25s}.service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}.service-top{height:105px;background:linear-gradient(135deg,#eaf3ff,#f9fbff);display:grid;place-items:center;font-size:43px}.service-body{padding:22px}.service-body h3{margin:0 0 7px;color:var(--navy);font-size:19px}.price{font-size:22px;font-weight:900;color:var(--orange);margin:9px 0}.price small{font-size:12px;color:var(--muted);font-weight:500}.service-body p{color:var(--muted);font-size:14px;min-height:48px;margin:8px 0 17px}.service-body .btn{width:100%;padding:11px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.about-panel{background:linear-gradient(140deg,#082b5b,#0c4b91);color:#fff;border-radius:24px;padding:35px;min-height:310px;display:flex;flex-direction:column;justify-content:center}.about-panel .big-icon{font-size:58px}.about-panel h3{font-size:27px;line-height:1.2;margin:10px 0}.about-copy h2{font-size:34px;color:var(--navy);line-height:1.2}.about-copy p{color:var(--muted)}.checklist{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.checklist span{font-weight:700;color:var(--navy);font-size:14px}
+.why{background:#eaf1fa}.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.why-card{background:#fff;border-radius:17px;padding:24px 18px;text-align:center;box-shadow:0 5px 20px rgba(8,43,91,.05)}.why-card b{font-size:32px}.why-card h3{color:var(--navy);font-size:16px;margin:8px 0}.why-card p{font-size:13px;color:var(--muted);margin:0}
+.booking{background:#fff}.booking-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;align-items:start}.booking-info{background:linear-gradient(145deg,#062653,#0b4789);border-radius:22px;color:#fff;padding:32px;position:sticky;top:110px}.booking-info h2{font-size:30px;line-height:1.2}.booking-info p{color:#dceaff}.booking-info li{margin:12px 0}.booking-form{background:#f8fafd;border:1px solid #e6edf6;border-radius:22px;padding:30px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:800;color:var(--navy)}.field input,.field select,.field textarea{width:100%;border:1px solid #d7e0eb;border-radius:10px;background:#fff;padding:12px 13px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#347bc4;box-shadow:0 0 0 3px rgba(52,123,196,.12)}.field textarea{min-height:90px;resize:vertical}.form-note{font-size:12px;color:var(--muted);margin:12px 0}.status{font-size:14px;font-weight:700;margin-top:12px}
+.faq-grid{max-width:850px;margin:auto}.faq-grid details{background:#fff;border:1px solid #e8edf4;border-radius:13px;padding:17px 20px;margin:11px 0}.faq-grid summary{font-weight:800;color:var(--navy);cursor:pointer}.faq-grid details p{color:var(--muted);margin-bottom:0}
+.contact-band{background:var(--yellow);padding:35px 0}.contact-band .container{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.contact-band h2{margin:0;color:var(--navy);font-size:28px}.contact-band p{margin:4px 0 0;color:#334155}
+footer{background:#061f45;color:#fff;padding:48px 0 20px}.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:35px}.footer-grid h3{color:var(--yellow)}.footer-grid p,.footer-grid a{color:#d6e3f4;font-size:14px}.footer-links{display:grid;gap:8px}.copyright{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-top:17px;text-align:center;font-size:12px;color:#b9cbe0}
+@media(max-width:850px){.navlinks{display:none;position:absolute;left:0;right:0;top:82px;background:#fff;padding:18px 5%;box-shadow:0 12px 18px rgba(0,0,0,.08);flex-direction:column;align-items:stretch;gap:14px}.navlinks.open{display:flex}.menu-btn{display:block}.nav>.btn{display:none}.hero-grid,.about-grid,.booking-wrap{grid-template-columns:1fr}.hero{padding:55px 0 70px}.hero-visual{min-height:270px}.services-grid{grid-template-columns:repeat(2,1fr)}.why-grid{grid-template-columns:repeat(2,1fr)}.booking-info{position:static}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.topbar .container{justify-content:center}.top-details{justify-content:center;gap:8px 14px}.nav{height:72px}.brand{font-size:19px}.brand-mark{width:42px;height:42px}.navlinks{top:72px}.hero h1{font-size:39px}.hero p{font-size:16px}.hero-visual{min-height:220px}.trust-strip{grid-template-columns:1fr 1fr;padding:12px}.trust-item{border-right:0;border-bottom:1px solid #e4eaf2;padding:13px 5px}.trust-item:nth-child(odd){border-right:1px solid #e4eaf2}.trust-item:nth-child(n+3){border-bottom:0}.services-grid{grid-template-columns:1fr}.service-body p{min-height:0}.checklist{grid-template-columns:1fr}.why-grid{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.booking-form,.booking-info{padding:22px}.footer-grid{grid-template-columns:1fr}section{padding:58px 0}.contact-band .container{display:block}.contact-band .btn{margin-top:15px}}
+</style>
 </head>
 <body>
-
-<!-- ========== HEADER ========== -->
-<header>
-  <div class="nav-bar">
-    <div class="logo">
-      <div class="logo-icon">⚡</div>
-      <div class="logo-text">
-        <h1>Easy Electrical</h1>
-        <p>Services · Trusted & Fast</p>
-      </div>
-    </div>
-    <button class="mobile-menu-btn" id="menuBtn">☰</button>
-    <div class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#services">Services & Rates</a>
-      <a href="#booking">Book Now</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-</header>
-
-<!-- ========== HERO ========== -->
-<section id="home" class="hero">
-  <div class="container">
-    <h2>⚡ Powering Your Home, Safely.</h2>
-    <p>Professional electrical services at your doorstep. Transparent rates, expert electricians, and quick booking.</p>
-    <a href="#booking" class="btn">📲 Book a Service Now</a>
-  </div>
-</section>
-
-<!-- ========== SERVICES & RATES ========== -->
-<div class="container" id="services">
-  <h2 class="section-title">Our Services & Rates</h2>
-  <p class="section-sub">Starting prices · No hidden charges · Quality guaranteed</p>
-
-  <div class="services-grid">
-    <!-- Service 1 -->
-    <div class="service-card">
-      <div class="service-icon">🔧</div>
-      <h3>Fan Repair / Installation</h3>
-      <div class="service-price">₹299 <span>onwards</span></div>
-      <p>Ceiling fan, table fan, exhaust fan – repair, installation, and maintenance.</p>
-      <button class="btn-small" onclick="prefillService('Fan Repair / Installation')">Book Now</button>
-    </div>
-    <!-- Service 2 -->
-    <div class="service-card">
-      <div class="service-icon">💡</div>
-      <h3>Light / Switch Repair</h3>
-      <div class="service-price">₹149 <span>onwards</span></div>
-      <p>LED lights, tube lights, switches, sockets, and dimmer repair/replacement.</p>
-      <button class="btn-small" onclick="prefillService('Light / Switch Repair')">Book Now</button>
-    </div>
-    <!-- Service 3 -->
-    <div class="service-card">
-      <div class="service-icon">🔌</div>
-      <h3>Wiring / Rewiring</h3>
-      <div class="service-price">₹150 <span>per point</span></div>
-      <p>New wiring, rewiring, fault finding, and proper earthing solutions.</p>
-      <button class="btn-small" onclick="prefillService('Wiring / Rewiring')">Book Now</button>
-    </div>
-    <!-- Service 4 -->
-    <div class="service-card">
-      <div class="service-icon">🔋</div>
-      <h3>Inverter / Battery</h3>
-      <div class="service-price">₹499 <span>onwards</span></div>
-      <p>Inverter installation, battery repair, and power backup solutions.</p>
-      <button class="btn-small" onclick="prefillService('Inverter / Battery')">Book Now</button>
-    </div>
-    <!-- Service 5 -->
-    <div class="service-card">
-      <div class="service-icon">❄️</div>
-      <h3>AC / Cooler Electrical</h3>
-      <div class="service-price">₹399 <span>onwards</span></div>
-      <p>AC point installation, cooler wiring, stabilizer repair, and more.</p>
-      <button class="btn-small" onclick="prefillService('AC / Cooler Electrical')">Book Now</button>
-    </div>
-    <!-- Service 6 -->
-    <div class="service-card">
-      <div class="service-icon">⚙️</div>
-      <h3>Motor / Pump Repair</h3>
-      <div class="service-price">₹599 <span>onwards</span></div>
-      <p>Water pump, motor winding, capacitor replacement, and servicing.</p>
-      <button class="btn-small" onclick="prefillService('Motor / Pump Repair')">Book Now</button>
-    </div>
-  </div>
+<div class="topbar"><div class="container"><div class="top-details"><span>📍 Patna, Bihar</span><a href="mailto:ranjanrk595915@gmail.com">✉ ranjanrk595915@gmail.com</a><span>⚡ Safe • Smart • Reliable</span></div><span>Professional Electrical Engineering Services</span></div></div>
+<header><div class="container nav">
+<a class="brand" href="#home"><span class="brand-mark">⚡</span><span>Easy Electrical<small>SERVICES</small></span></a>
+<nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#services">Our Services</a><a href="#about">About Us</a><a href="#why">Why Choose Us</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav>
+<a class="btn btn-blue" href="#booking">▣ Book Service</a><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="container hero-grid">
+<div><div class="eyebrow">Your trusted electrical partner</div><h1>Electrical Engineering <span>Services</span></h1><p>Safe, smart and reliable electrical solutions for homes, businesses and industries. Professional service, transparent starting prices and easy online booking.</p><div class="hero-actions"><a class="btn btn-yellow" href="#booking">Book Your Service →</a><a class="btn btn-outline" href="#services">Explore Services</a></div><div class="hero-points"><span>✓ Quality-focused work</span><span>✓ Clear starting prices</span><span>✓ Easy booking</span></div></div>
+<div class="hero-visual"><div class="visual-label">Powering your spaces, safely.<small>Residential • Commercial • Industrial</small></div></div>
+</div></section>
+<div class="container trust-strip"><div class="trust-item"><b>01</b>Safety First</div><div class="trust-item"><b>02</b>Professional Approach</div><div class="trust-item"><b>03</b>Transparent Rates</div><div class="trust-item"><b>04</b>Easy Booking</div></div>
+<section id="services"><div class="container"><div class="section-head"><div class="eyebrow">What we do</div><h2>Our Services & Starting Rates</h2><p>Electrical solutions under one roof. Final cost may vary by site condition and material.</p></div>
+<div class="services-grid">
+<article class="service-card"><div class="service-top">🛠️</div><div class="service-body"><h3>Fan Repair / Installation</h3><div class="price">₹299 <small>onwards</small></div><p>Ceiling fan, table fan and exhaust fan repair, installation and maintenance.</p><button class="btn btn-yellow choose-service" data-service="Fan Repair / Installation">Book Now</button></div></article>
+<article class="service-card"><div class="service-top">💡</div><div class="service-body"><h3>Light / Switch Repair</h3><div class="price">₹149 <small>onwards</small></div><p>LED lights, tube lights, switches, sockets and dimmer repair or replacement.</p><button class="btn btn-yellow choose-service" data-service="Light / Switch Repair">Book Now</button></div></article>
+<article class="service-card"><div class="service-top">🔌</div><div class="service-body"><h3>Wiring / Rewiring</h3><div class="price">₹150 <small>per point</small></div><p>New wiring, rewiring, fault finding and proper earthing solutions.</p><button class="btn btn-yellow choose-service" data-service="Wiring / Rewiring">Book Now</button></div></article>
+<article class="service-card"><div class="service-top">🔋</div><div class="service-body"><h3>Inverter / Battery</h3><div class="price">₹499 <small>onwards</small></div><p>Inverter installation, battery connection and basic troubleshooting.</p><button class="btn btn-yellow choose-service" data-service="Inverter / Battery">Book Now</button></div></article>
+<article class="service-card"><div class="service-top">⚙️</div><div class="service-body"><h3>MCB / DB Repair</h3><div class="price">Get a quote</div><p>Distribution board inspection, MCB replacement and electrical protection.</p><button class="btn btn-yellow choose-service" data-service="MCB / DB Repair">Book Now</button></div></article>
+<article class="service-card"><div class="service-top">🏢</div><div class="service-body"><h3>Commercial / Industrial</h3><div class="price">Site-based quote</div><p>Electrical maintenance and project support for commercial and industrial sites.</p><button class="btn btn-yellow choose-service" data-service="Commercial / Industrial Electrical Work">Book Now</button></div></article>
+</div></div></section>
+<section id="about" style="background:#fff"><div class="container about-grid"><div class="about-panel"><div class="big-icon">⚡</div><h3>Electrical solutions built around safety and reliability.</h3><p>Easy Electrical Services<br>Patna, Bihar</p></div><div class="about-copy"><div class="eyebrow">About our company</div><h2>Making electrical services simple and dependable.</h2><p>We aim to make electrical service booking clear and convenient. Explore service categories, review starting rates and submit your requirement through our online booking form.</p><div class="checklist"><span>✓ Residential solutions</span><span>✓ Commercial support</span><span>✓ Maintenance services</span><span>✓ Booking assistance</span></div><p><strong>Note:</strong> Service availability and final quotation are confirmed after reviewing the job details.</p></div></div></section>
+<section class="why" id="why"><div class="container"><div class="section-head"><div class="eyebrow">The Easy Electrical difference</div><h2>Why Choose Us</h2><p>A straightforward service experience from booking to follow-up.</p></div><div class="why-grid"><div class="why-card"><b>🛡️</b><h3>Safety Focus</h3><p>Safety-conscious approach to electrical work.</p></div><div class="why-card"><b>👷</b><h3>Professional Approach</h3><p>Clear job details and service coordination.</p></div><div class="why-card"><b>₹</b><h3>Transparent Pricing</h3><p>Starting rates shown before you book.</p></div><div class="why-card"><b>📞</b><h3>Booking Support</h3><p>Submit your request online for follow-up.</p></div></div></div></section>
+<section class="booking" id="booking"><div class="container"><div class="section-head"><div class="eyebrow">Get started</div><h2>Book an Electrical Service</h2><p>Share your details and service requirement. Our team can follow up to confirm.</p></div><div class="booking-wrap">
+<div class="booking-info"><div class="eyebrow">Easy booking process</div><h2>Tell us what you need.</h2><p>Fill out the form with your contact and address details. Please provide an accurate mobile number and PIN code.</p><ul><li>Choose your required service</li><li>Enter your preferred service date</li><li>Submit your booking request</li></ul><p>For general enquiries: <a href="mailto:ranjanrk595915@gmail.com" style="color:#ffdb4d">ranjanrk595915@gmail.com</a></p></div>
+<form class="booking-form" id="bookingForm">
+<div class="form-grid">
+<div class="field"><label for="name">Full Name *</label><input id="name" name="name" required placeholder="Your name"></div>
+<div class="field"><label for="phone">Mobile Number *</label><input id="phone" name="phone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number"></div>
+<div class="field"><label for="service">Select Service *</label><select id="service" name="service" required><option value="">Choose a service</option><option>Fan Repair / Installation</option><option>Light / Switch Repair</option><option>Wiring / Rewiring</option><option>Inverter / Battery</option><option>MCB / DB Repair</option><option>Commercial / Industrial Electrical Work</option><option>Electrical Fault Repair</option><option>Other Electrical Work</option></select></div>
+<div class="field"><label for="date">Preferred Date *</label><input id="date" name="date" type="date" required></div>
+<div class="field"><label for="pin">PIN Code *</label><input id="pin" name="pin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit PIN code"></div>
+<div class="field"><label for="city">City / Area</label><input id="city" name="city" placeholder="e.g. Patna"></div>
+<div class="field full"><label for="address">Complete Address *</label><textarea id="address" name="address" required placeholder="House number, street, landmark and area"></textarea></div>
+<div class="field full"><label for="problem">Describe Your Requirement (optional)</label><textarea id="problem" name="problem" placeholder="Tell us briefly about the electrical issue or work required"></textarea></div>
 </div>
-
-<!-- ========== BOOKING SECTION ========== -->
-<div class="container" id="booking">
-  <div class="booking-section">
-    <h2>📋 Book Your Service</h2>
-    <p class="sub">Fill the form – get instant WhatsApp confirmation & email notification</p>
-
-    <form id="bookingForm">
-      <div class="form-grid">
-        <div class="input-group">
-          <label for="name">Full Name *</label>
-          <input type="text" id="name" placeholder="e.g. Rajesh Kumar" required>
-        </div>
-        <div class="input-group">
-          <label for="phone">Mobile Number *</label>
-          <input type="tel" id="phone" placeholder="e.g. 9876543210" required>
-        </div>
-        <div class="input-group full-width">
-          <label for="email">Email Address (optional)</label>
-          <input type="email" id="email" placeholder="you@example.com">
-        </div>
-        <div class="input-group full-width">
-          <label for="service">Service Needed *</label>
-          <select id="service" required>
-            <option value="">-- Select a service --</option>
-            <option value="Fan Repair / Installation">Fan Repair / Installation – ₹299+</option>
-            <option value="Light / Switch Repair">Light / Switch Repair – ₹149+</option>
-            <option value="Wiring / Rewiring">Wiring / Rewiring – ₹150/point</option>
-            <option value="Inverter / Battery">Inverter / Battery – ₹499+</option>
-            <option value="AC / Cooler Electrical">AC / Cooler Electrical – ₹399+</option>
-            <option value="Motor / Pump Repair">Motor / Pump Repair – ₹599+</option>
-            <option value="Other">Other (specify below)</option>
-          </select>
-        </div>
-        <div class="input-group full-width">
-          <label for="message">Additional Details (optional)</label>
-          <textarea id="message" placeholder="Describe your issue, preferred time, address..."></textarea>
-        </div>
-      </div>
-      <button type="submit" class="btn" id="bookBtn">📲 Book via WhatsApp & Email</button>
-    </form>
-
-    <div id="statusMsg" class="status-msg"></div>
-  </div>
-</div>
-
-<!-- ========== CONTACT ========== -->
-<div class="container" id="contact">
-  <div class="contact-info">
-    <div>
-      <p style="font-size:14px; opacity:0.8;">📞 Call / WhatsApp</p>
-      <a href="tel:6206819452">6206819452</a>
-    </div>
-    <div>
-      <p style="font-size:14px; opacity:0.8;">✉️ Email</p>
-      <a href="mailto:ranjanrk395915@gmail.com">ranjanrk395915@gmail.com</a>
-    </div>
-    <div>
-      <p style="font-size:14px; opacity:0.8;">🌐 Website</p>
-      <a href="https://easyelectricalservices.github.io/Easy-electrical-services-/" target="_blank">easyelectricalservices.github.io</a>
-    </div>
-  </div>
-  <footer>
-    <p>© 2026 Easy Electrical Services · Ranjan Kumar · All rights reserved.</p>
-  </footer>
-</div>
-
-<script>
-  // ================= CONFIGURATION =================
-  const WHATSAPP_NUMBER = '916206819452'; // India + number (no +, spaces, dashes)
-  const OWNER_EMAIL = 'ranjanrk395915@gmail.com';
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwH0c61nzt9rHFEz4kEEhIDPqGtL1liwj-GF2RNJ1I9-6iWhVfKhSoawliNq9b8-s3O/exec';
-
-  // ================= MOBILE MENU =================
-  const menuBtn = document.getElementById('menuBtn');
-  const navLinks = document.getElementById('navLinks');
-  menuBtn.addEventListener('click', () => {
-    navLinks.classList.toggle('show');
-  });
-  // Close menu on link click
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('show');
-    });
-  });
-
-  // ================= PREFILL SERVICE FROM CARDS =================
-  window.prefillService = function(serviceName) {
-    const serviceSelect = document.getElementById('service');
-    // Try to match option value
-    for (let opt of serviceSelect.options) {
-      if (opt.value === serviceName) {
-        serviceSelect.value = serviceName;
-        break;
-      }
-    }
-    // Scroll to booking
-    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
-    // Highlight form briefly
-    const bookingSection = document.querySelector('.booking-section');
-    bookingSection.style.transition = 'box-shadow 0.3s';
-    bookingSection.style.boxShadow = '0 0 0 4px rgba(249,184,27,0.5)';
-    setTimeout(() => {
-      bookingSection.style.boxShadow = '0 20px 40px rgba(0,20,60,0.08)';
-    }, 1200);
-  };
-
-  // ================= BOOKING FORM SUBMIT =================
-  const form = document.getElementById('bookingForm');
-  const statusMsg = document.getElementById('statusMsg');
-
-  form.addEventListener('submit', function(e) {
-    e.preventDefault();
-
-    // Clear previous status
-    statusMsg.className = 'status-msg';
-    statusMsg.textContent = '';
-
-    // Get values
-    const name = document.getElementById('name').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const service = document.getElementById('service').value;
-    const message = document.getElementById('message').value.trim();
-
-    // Validation
-    if (!name || !phone || !service) {
-      statusMsg.className = 'status-msg error';
-      statusMsg.textContent = '❌ Please fill all required fields (Name, Phone, Service).';
-      return;
-    }
-
-    // ---- 1. BUILD WHATSAPP MESSAGE ----
-    const waMessage = `*New Booking Request* ⚡\n\n` +
-      `*Name:* ${name}\n` +
-      `*Phone:* ${phone}\n` +
-      (email ? `*Email:* ${email}\n` : '') +
-      `*Service:* ${service}\n` +
-      (message ? `*Details:* ${message}\n` : '') +
-      `\n--- Sent from Easy Electrical Services website ---`;
-
-    const encodedWaMessage = encodeURIComponent(waMessage);
-    const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedWaMessage}`;
-
-    // Open WhatsApp in a new tab
-    window.open(waLink, '_blank');
-
-    // ---- 2. SEND EMAIL VIA GOOGLE APPS SCRIPT ----
-    const emailData = {
-      name: name,
-      phone: phone,
-      email: email,
-      service: service,
-      message: message,
-      to: OWNER_EMAIL
-    };
-
-    // Show sending status
-    statusMsg.className = 'status-msg';
-    statusMsg.textContent = '⏳ Sending booking...';
-    statusMsg.style.display = 'block';
-    statusMsg.style.background = '#fff8e1';
-    statusMsg.style.color = '#8a6d00';
-    statusMsg.style.border = '1px solid #ffe082';
-
-    fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      mode: 'no-cors', // Required for Google Apps Script
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-      },
-      body: new URLSearchParams(emailData).toString()
-    })
-    .then(() => {
-      // Assume success (no-cors can't read response)
-      statusMsg.className = 'status-msg success';
-      statusMsg.textContent = '✅ Booking sent! Please check WhatsApp and your email.';
-      form.reset();
-    })
-    .catch((error) => {
-      console.error('Email send error:', error);
-      // Fallback: manual mailto link
-      statusMsg.className = 'status-msg error';
-      statusMsg.innerHTML = `⚠️ Email could not be sent automatically. 
-        <a href="mailto:${OWNER_EMAIL}?subject=Booking%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(waMessage)}" 
-           style="color:#b33a3a; text-decoration:underline;">Click here to send email manually</a>.`;
-    });
-  });
-</script>
-
-</body>
-</html>
+<p class="form-note">By submitting, you agree that your details may be used to contact you about this service request.</p>
+<button class="btn btn-yellow" id="submitBtn" type="submit" style="width:100%">Submit Booking Request →</button><div class="status" id="formStatus" role="status"></div>
+</form></div></div></section>
+<section id="faq"><div class="container"><div class="section-head"><div class="eyebrow">Need to know</div><h2>Frequently Asked Questions</h2></div><div class="faq-grid">
+<details><summary>Are the prices final?</summary><p>The displayed amounts are starting prices. The final quotation depends on the work, site condition and materials required.</p></details>
+<details><summary>How do I book a service?</summary><p>Choose a service, complete the booking form and submit your request. The team can contact you to confirm the details.</p></details>
+<details><summary>Do you provide commercial and industrial services?</summary><p>You can submit commercial or industrial electrical requirements through the booking form. Availability and scope will be reviewed separately.</p></details>
+<details><summary>Can I request a service outside Patna?</summary><p>Submit your PIN code and address. Service availability will be confirmed after reviewing your location.</p></details>
+</div></div></section>
+<div class="contact-band" id="contact"><div class="container"><div><h2>Need an Electrical Service?</h2><p>Send your requirement through our online booking form.</p></div><a class="btn btn-blue" href="#booking">Book a Service →</a></div></div>
+</main>
+<footer><div class="container"><div class="footer-grid"><div><a class="brand" href="#home" style="color:#fff"><span class="brand-mark">⚡</span><span>Easy Electrical<small>SERVICES</small></span></a><p>Professional Electrical Engineering Services for residential, commercial and industrial requirements.</p></div><div><h3>Quick Links</h3><div class="footer-links"><a href="#home">Home</a><a href="#services">Our Services</a><a href="#about">About Us</a>
